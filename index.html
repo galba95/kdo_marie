@@ -32,22 +32,55 @@ main{width:min(100%,690px); position:relative; z-index:1}
 .panel:before{content:"";position:absolute;inset:9px;border:1px solid rgba(173,137,62,.25);border-radius:17px;pointer-events:none;z-index:2}
 .content{position:relative;z-index:3}
 
-/* Petit ruban festif discret en haut de l'accueil */
-.festive-ribbon {
-  display: inline-block;
-  background: rgba(168, 68, 72, 0.12);
+/* Élément décoratif type ruban d'anniversaire en haut de l'accueil */
+.bday-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 18px;
+  background: linear-gradient(90deg, #8a3236, var(--warm-red), #8a3236);
+  border-top: 1.5px solid var(--gold);
+  border-bottom: 1.5px solid var(--gold);
+  margin: 0 auto 16px;
+  box-shadow: 0 3px 10px rgba(168, 68, 72, 0.25);
+}
+.bday-ribbon::before,
+.bday-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  width: 12px;
+  height: 16px;
+  background: #7c2b2f;
+  z-index: -1;
+}
+.bday-ribbon::before {
+  left: -8px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+}
+.bday-ribbon::after {
+  right: -8px;
+  clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+}
+.bday-ribbon span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffaf0, #f3e4be);
+  border: 1.5px solid #c6a75d;
   color: var(--warm-red);
-  font: 600 9.5px/1.2 Arial, sans-serif;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(168, 68, 72, 0.28);
-  margin-bottom: 10px;
-  opacity: 0.85;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
 }
 
-#welcome h1 {
+/* Titre et sous-titre harmonisés sur l'accueil et la présentation (1 seule ligne responsive) */
+#welcome h1,
+#intro h1 {
   font-size: clamp(20px, 5.2vw, 40px);
   line-height: 1.1;
   text-align: center;
@@ -92,16 +125,22 @@ button:not(.back-btn){
   border:0;border-radius:999px;background:var(--forest);color:#fffaf0;
   font:700 14px Arial,sans-serif;letter-spacing:.045em;cursor:pointer;
   box-shadow:0 7px 18px rgba(16,57,47,.18);
-  transition:transform .2s, background .2s;
+  transition:transform .2s, background .2s, opacity .2s;
   animation: pulse-btn 2.8s infinite ease-in-out;
 }
-button:not(.back-btn):hover{
+button:not(.back-btn):hover:not(:disabled){
   background:#21604d;
   animation: none;
   transform:translateY(-2px) scale(1.02);
 }
+button:not(.back-btn):disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  animation: none;
+  box-shadow: none;
+}
 button.secondary{background:transparent;color:var(--forest);border:1px solid #9a8654;box-shadow:none}
-button.secondary:hover{background:#f1ead9}
+button.secondary:hover:not(:disabled){background:#f1ead9}
 
 .back-btn {
   background: transparent; border: none; color: var(--forest);
@@ -114,8 +153,14 @@ input{
   display:block;width:100%;max-width:420px;margin:22px auto 0;padding:16px 18px;
   border:1px solid #c9bea5;border-radius:12px;background:#fffdf8;color:var(--ink);
   font:16px Arial,sans-serif;outline:none;text-align:center;
+  transition: opacity .2s, background .2s;
 }
 input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
+input:disabled {
+  background: #f0ebe0;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
 .progress{display:flex;justify-content:center;gap:9px;margin:0 auto 24px}
 .dot{width:9px;height:9px;border-radius:50%;background:#d9d0bd}
 .dot.active{background:#b18b3f;box-shadow:0 0 0 4px rgba(177,139,63,.15)}
@@ -305,7 +350,7 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   
   <!-- 1. ACCUEIL -->
   <section id="welcome">
-    <div class="festive-ribbon cascade-1">Édition Spéciale • 30 ans</div>
+    <div class="bday-ribbon cascade-1" aria-hidden="true"><span>✦</span></div>
     <h1 class="cascade-2">🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
     
     <div class="polaroid-glow-wrapper cascade-3">
@@ -353,7 +398,6 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
     <button id="validate">Valide ta réponse</button>
     <div class="feedback" id="feedback" aria-live="polite"></div>
     <button id="next" class="secondary hidden">Découvre l'indice suivant</button>
-    <button id="last" class="secondary hidden">Découvrir la surprise</button>
   </section>
 
   <!-- 5. RÉVÉLATION -->
@@ -472,7 +516,6 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
     sectionToShow.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    // Étoiles scintillantes actives sur l'accueil, la présentation et la révélation
     if (sectionToShow === welcomeSection || sectionToShow === introSection || sectionToShow === revealSection) {
       panelStars.classList.remove('hidden');
     } else {
@@ -500,7 +543,7 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
     }
   });
 
-  // --- LOGIQUE DU JEU DES INDICES (RÉCUPÉRÉE DE L'ANCIENNE VERSION) ---
+  // --- LOGIQUE DU JEU DES INDICES ---
   const clues = [
     "Ce mot est synonyme d'immense, grandiose, spectaculaire...",
     "Son inclinaison en fait sa particularité.",
@@ -538,17 +581,21 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
     document.getElementById('clue-title').textContent = "Devine le mot mystère";
     document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i <= current));
 
-    // Réinitialisation du champ et des messages à chaque nouvelle page indice
     const answerInput = document.getElementById('answer');
+    const validateBtn = document.getElementById('validate');
     const feedbackEl = document.getElementById('feedback');
+
+    // Réinitialise et réactive le champ et le bouton de validation pour le nouvel indice
     answerInput.value = '';
+    answerInput.disabled = false;
+    validateBtn.disabled = false;
     feedbackEl.textContent = '';
     feedbackEl.className = 'feedback';
 
     document.getElementById('next').classList.add('hidden');
-    document.getElementById('last').classList.add('hidden');
-    document.getElementById('validate').classList.remove('hidden');
+    validateBtn.classList.remove('hidden');
     answerInput.classList.remove('hidden');
+    answerInput.focus();
   }
 
   function initGame() {
@@ -562,11 +609,17 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   }
 
   document.getElementById('validate').addEventListener('click', () => {
-    const answer = normalize(document.getElementById('answer').value);
+    const validateBtn = document.getElementById('validate');
+    if (validateBtn.disabled) return;
+
+    const answerInput = document.getElementById('answer');
+    const answer = normalize(answerInput.value);
     const feedbackEl = document.getElementById('feedback');
     const accepted = new Set(['monumental', 'monumentale', 'la monumental', 'la monumentale', 'le monumental', 'le monumentale']);
 
     if (accepted.has(answer)) {
+      answerInput.disabled = true;
+      validateBtn.disabled = true;
       feedbackEl.className = 'feedback good';
       feedbackEl.textContent = 'Bravo, c’est gagné ! 🎉';
       setTimeout(reveal, 600);
@@ -581,27 +634,34 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
 
     const warm = /(madring|mad ring|madrid|\bf ?1\b|formule|formula|grand prix|\bgp\b)/.test(answer);
     feedbackEl.className = 'feedback' + (warm ? ' hot' : '');
-    feedbackEl.textContent = warm
-      ? 'Tu chauffes !!!\n\nRéessaye ou demande un autre indice !'
-      : 'Ce n’est pas ça…\n\nRéessaye ou demande un autre indice !';
 
     if (current < 3) {
+      // Indices 1 à 3 : un seul guess autorisé, seul le bouton indice suivant est cliquable
+      answerInput.disabled = true;
+      validateBtn.disabled = true;
+      feedbackEl.textContent = warm
+        ? 'Tu chauffes !!!\n\nDécouvre l’indice suivant pour t’aider !'
+        : 'Ce n’est pas ça…\n\nDécouvre l’indice suivant pour t’aider !';
       document.getElementById('next').classList.remove('hidden');
     } else {
-      document.getElementById('last').classList.remove('hidden');
+      // Indice 4 : essais illimités jusqu'à trouver la bonne réponse
+      feedbackEl.textContent = warm
+        ? 'Tu chauffes !!!\n\nRéessaye encore !'
+        : 'Ce n’est pas ça…\n\nRéessaye encore !';
+      answerInput.focus();
     }
   });
 
   document.getElementById('answer').addEventListener('keydown', e => {
-    if (e.key === 'Enter') document.getElementById('validate').click();
+    if (e.key === 'Enter' && !document.getElementById('validate').disabled) {
+      document.getElementById('validate').click();
+    }
   });
 
   document.getElementById('next').addEventListener('click', () => {
     current = Math.min(current + 1, 3);
     showClue();
   });
-
-  document.getElementById('last').addEventListener('click', reveal);
 </script>
 </body>
 </html>
