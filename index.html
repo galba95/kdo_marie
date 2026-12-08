@@ -32,7 +32,7 @@ main{width:min(100%,690px); position:relative; z-index:1}
 .panel:before{content:"";position:absolute;inset:9px;border:1px solid rgba(173,137,62,.25);border-radius:17px;pointer-events:none;z-index:2}
 .content{position:relative;z-index:3}
 
-/* Petit ruban festif plus discret en haut de l'accueil */
+/* Petit ruban festif discret en haut de l'accueil */
 .festive-ribbon {
   display: inline-block;
   background: rgba(168, 68, 72, 0.12);
@@ -148,8 +148,11 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
 
 .feedback{white-space:pre-line;min-height:26px;text-align:center;font:14px Arial,sans-serif;color:var(--red);margin-top:13px}
 .feedback.good{color:#2c7052}
+.feedback.hot{color:#c0701a;font-weight:700}
+
 .hidden{display:none!important}
 .reveal-title{font-size:clamp(35px,8vw,54px);letter-spacing:.07em;margin-bottom:8px}
+.tag{font:700 12px Arial,sans-serif;letter-spacing:.2em;color:#9b7836;text-align:center;margin:14px 0 18px}
 
 .responsive-img {
   display: block; max-width: 100%; max-height: 45vh;
@@ -190,6 +193,9 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
   cursor: pointer;
 }
+.polaroid-frame.no-caption {
+  padding-bottom: 10px;
+}
 .polaroid-frame:hover,
 .polaroid-frame:active {
   transform: rotate(0deg) scale(1.015);
@@ -216,8 +222,6 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   color: #7d6532;
   letter-spacing: 0.03em;
 }
-
-.photo{display:block;width:100%;max-width:540px;margin:22px auto;border-radius:15px;border:1px solid rgba(155,120,54,.55)}
 
 /* Étoiles scintillantes qui défilent discrètement */
 .stars-container { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
@@ -253,7 +257,7 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
 .falling-star:nth-child(11) { left: 21%; animation-duration: 9.2s; animation-delay: 4.1s; }
 .falling-star:nth-child(12) { left: 64%; animation-duration: 8.1s; animation-delay: 4.6s; }
 
-/* Canvas pour la pluie de confettis au clic */
+/* Canvas pour la pluie de confettis au clic et à la révélation */
 #confetti-canvas {
   position: fixed;
   inset: 0;
@@ -265,7 +269,7 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
 </style>
 </head>
 <body>
-<canvas id="confetti-canvas"></canvas>
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
 <div class="sky" aria-hidden="true">
   <span style="left:32.8%;top:16.2%;font-size:22px;animation-delay:0.2s">✦</span>
@@ -287,7 +291,7 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
 <main>
 <section class="panel">
 
-<!-- Étoiles scintillantes actives sur l'accueil et la présentation -->
+<!-- Étoiles scintillantes actives sur l'accueil, la présentation et la révélation -->
 <div class="stars-container" id="panel-stars" aria-hidden="true">
   <span class="falling-star">✦</span><span class="falling-star">✧</span>
   <span class="falling-star">✦</span><span class="falling-star">⋆</span>
@@ -357,7 +361,16 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
     <h1 class="reveal-title">LA MONUMENTAL</h1>
     <div class="goldline"></div>
     <h2>Tu as trouvé&nbsp;!</h2>
-    <img class="photo" src="monumental.webp" alt="La Monumental" loading="lazy">
+    <div class="polaroid-glow-wrapper">
+      <div class="polaroid-frame no-caption" tabindex="0">
+        <img src="photo2.webp" alt="Vue aérienne de La Monumental, Madring" loading="lazy">
+      </div>
+    </div>
+    <div class="tag">MADRID · 2027 🏎️</div>
+    <p><strong>2 PLACES POUR LE MADRING 2027&nbsp;!</strong></p>
+    <p>Tu m'as fait découvrir Monaco en 2026…</p>
+    <p>En 2027, on découvre ensemble le Madring&nbsp;! 🇪🇸</p>
+    <p><strong>Pour vivre quelque chose de Monumental ... ensemble&nbsp;! ❤️</strong></p>
   </section>
 
 </div>
@@ -389,7 +402,7 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   setInterval(updateCountdown, 1000);
   updateCountdown();
 
-  // --- PLUIE DE CONFETTIS AU CLIC ---
+  // --- PLUIE DE CONFETTIS AU CLIC ET À LA RÉVÉLATION ---
   function launchConfettiBurst() {
     const canvas = document.getElementById('confetti-canvas');
     const ctx = canvas.getContext('2d');
@@ -399,10 +412,10 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
     const colors = ['#e4c477', '#a84448', '#174b3d', '#f5dfa3', '#ffffff'];
     const particles = [];
 
-    for (let i = 0; i < 90; i++) {
+    for (let i = 0; i < 110; i++) {
       particles.push({
         x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 150,
+        y: -20 - Math.random() * 180,
         w: 6 + Math.random() * 6,
         h: 8 + Math.random() * 6,
         color: colors[Math.floor(Math.random() * colors.length)],
@@ -433,7 +446,7 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
       });
 
       frame++;
-      if (active && frame < 180) {
+      if (active && frame < 200) {
         requestAnimationFrame(renderConfetti);
       } else {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -457,8 +470,10 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   function showSection(sectionToShow) {
     [welcomeSection, waitSection, introSection, gameSection, revealSection].forEach(sec => sec.classList.add('hidden'));
     sectionToShow.classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    if (sectionToShow === welcomeSection || sectionToShow === introSection) {
+    // Étoiles scintillantes actives sur l'accueil, la présentation et la révélation
+    if (sectionToShow === welcomeSection || sectionToShow === introSection || sectionToShow === revealSection) {
       panelStars.classList.remove('hidden');
     } else {
       panelStars.classList.add('hidden');
@@ -485,72 +500,108 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
     }
   });
 
-  const cluesData = [
-    { label: "Indice 1", text: "Tu y as déjà mis les pieds, mais sous un autre angle" },
-    { label: "Indice 2", text: "C'est grand, rond et ça résonne fort" },
-    { label: "Indice 3", text: "On y va pour vibrer ensemble" },
-    { label: "Indice 4", text: "Le mot commence par un M et finit par un L" }
+  // --- LOGIQUE DU JEU DES INDICES (RÉCUPÉRÉE DE L'ANCIENNE VERSION) ---
+  const clues = [
+    "Ce mot est synonyme d'immense, grandiose, spectaculaire...",
+    "Son inclinaison en fait sa particularité.",
+    "Inaugurée en 2026, on s'y donne rendez-vous en 2027 !",
+    "Espérons seulement que le soleil madrilène saura nous épargner."
   ];
 
-  let currentClueIndex = 0;
+  let current = 0;
 
-  function initGame() {
-    currentClueIndex = 0;
-    renderClues();
-    document.getElementById('answer').value = '';
-    document.getElementById('feedback').innerText = '';
+  function normalize(s) {
+    return s.toLocaleLowerCase('fr')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[’']/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+  }
+
+  function showClue() {
+    document.getElementById('counter').textContent = `Indice ${current + 1} / 4`;
+    const box = document.getElementById('clues');
+    box.innerHTML = '';
+
+    for (let i = 0; i <= current; i++) {
+      const it = document.createElement('div');
+      it.className = 'clue-item' + (i === current ? ' current' : '');
+      const l = document.createElement('span');
+      l.className = 'clue-label';
+      l.textContent = 'Indice ' + (i + 1);
+      const t = document.createElement('span');
+      t.className = 'clue-text';
+      t.textContent = clues[i];
+      it.appendChild(l);
+      it.appendChild(t);
+      box.appendChild(it);
+    }
+
+    document.getElementById('clue-title').textContent = "Devine le mot mystère";
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i <= current));
+
+    // Réinitialisation du champ et des messages à chaque nouvelle page indice
+    const answerInput = document.getElementById('answer');
+    const feedbackEl = document.getElementById('feedback');
+    answerInput.value = '';
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'feedback';
+
     document.getElementById('next').classList.add('hidden');
     document.getElementById('last').classList.add('hidden');
     document.getElementById('validate').classList.remove('hidden');
+    answerInput.classList.remove('hidden');
   }
 
-  function renderClues() {
-    const container = document.getElementById('clues');
-    document.getElementById('counter').innerText = `Indice ${currentClueIndex + 1} / 4`;
-    
-    const dots = document.querySelectorAll('.progress .dot');
-    dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentClueIndex));
-    
-    let htmlContent = '';
-    for (let i = 0; i <= currentClueIndex; i++) {
-      const isCurrent = (i === currentClueIndex);
-      htmlContent += `
-        <div class="clue-item ${isCurrent ? 'current' : ''}">
-          <span class="clue-label">${cluesData[i].label}</span>
-          <span class="clue-text">${cluesData[i].text}</span>
-        </div>
-      `;
-    }
-    container.innerHTML = htmlContent;
+  function initGame() {
+    current = 0;
+    showClue();
+  }
+
+  function reveal() {
+    launchConfettiBurst();
+    showSection(revealSection);
   }
 
   document.getElementById('validate').addEventListener('click', () => {
-    const val = document.getElementById('answer').value.trim().toLowerCase();
-    const feedback = document.getElementById('feedback');
-    const cleanVal = val.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+    const answer = normalize(document.getElementById('answer').value);
+    const feedbackEl = document.getElementById('feedback');
+    const accepted = new Set(['monumental', 'monumentale', 'la monumental', 'la monumentale', 'le monumental', 'le monumentale']);
 
-    if (cleanVal.includes("monumental")) {
-      feedback.className = "feedback good";
-      feedback.innerText = "Bravo, c'est gagné ! 🎉";
-      launchConfettiBurst();
-      setTimeout(() => showSection(revealSection), 1000);
-    } else {
-      feedback.className = "feedback";
-      feedback.innerText = "Ce n'est pas tout à fait ça... Essaie encore !";
-      if (currentClueIndex < cluesData.length - 1) {
-        document.getElementById('next').classList.remove('hidden');
-      }
+    if (accepted.has(answer)) {
+      feedbackEl.className = 'feedback good';
+      feedbackEl.textContent = 'Bravo, c’est gagné ! 🎉';
+      setTimeout(reveal, 600);
+      return;
     }
+
+    if (!answer) {
+      feedbackEl.className = 'feedback';
+      feedbackEl.textContent = 'Écris une réponse avant de valider.';
+      return;
+    }
+
+    const warm = /(madring|mad ring|madrid|\bf ?1\b|formule|formula|grand prix|\bgp\b)/.test(answer);
+    feedbackEl.className = 'feedback' + (warm ? ' hot' : '');
+    feedbackEl.textContent = warm
+      ? 'Tu chauffes !!!\n\nRéessaye ou demande un autre indice !'
+      : 'Ce n’est pas ça…\n\nRéessaye ou demande un autre indice !';
+
+    if (current < 3) {
+      document.getElementById('next').classList.remove('hidden');
+    } else {
+      document.getElementById('last').classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('answer').addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('validate').click();
   });
 
   document.getElementById('next').addEventListener('click', () => {
-    if (currentClueIndex < cluesData.length - 1) {
-      currentClueIndex++;
-      renderClues();
-      document.getElementById('next').classList.add('hidden');
-      document.getElementById('feedback').innerText = '';
-    }
+    current = Math.min(current + 1, 3);
+    showClue();
   });
+
+  document.getElementById('last').addEventListener('click', reveal);
 </script>
 </body>
 </html>
