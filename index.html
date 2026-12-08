@@ -32,52 +32,6 @@ main{width:min(100%,690px); position:relative; z-index:1}
 .panel:before{content:"";position:absolute;inset:9px;border:1px solid rgba(173,137,62,.25);border-radius:17px;pointer-events:none;z-index:2}
 .content{position:relative;z-index:3}
 
-/* Élément décoratif type ruban d'anniversaire en haut de l'accueil */
-.bday-ribbon {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 140px;
-  height: 18px;
-  background: linear-gradient(90deg, #8a3236, var(--warm-red), #8a3236);
-  border-top: 1.5px solid var(--gold);
-  border-bottom: 1.5px solid var(--gold);
-  margin: 0 auto 16px;
-  box-shadow: 0 3px 10px rgba(168, 68, 72, 0.25);
-}
-.bday-ribbon::before,
-.bday-ribbon::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  width: 12px;
-  height: 16px;
-  background: #7c2b2f;
-  z-index: -1;
-}
-.bday-ribbon::before {
-  left: -8px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
-}
-.bday-ribbon::after {
-  right: -8px;
-  clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
-}
-.bday-ribbon span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: radial-gradient(circle, #fffaf0, #f3e4be);
-  border: 1.5px solid #c6a75d;
-  color: var(--warm-red);
-  font-size: 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-}
-
 /* Titre et sous-titre harmonisés sur l'accueil et la présentation (1 seule ligne responsive) */
 #welcome h1,
 #intro h1 {
@@ -186,10 +140,9 @@ input:disabled {
   to { opacity: 1; transform: translateY(0); }
 }
 .cascade-1 { animation: cascadeIn 0.6s ease-out 0.1s both; }
-.cascade-2 { animation: cascadeIn 0.6s ease-out 0.25s both; }
-.cascade-3 { animation: cascadeIn 0.7s ease-out 0.4s both; }
-.cascade-4 { animation: cascadeIn 0.6s ease-out 0.55s both; }
-.cascade-5 { animation: cascadeIn 0.6s ease-out 0.7s both, pulse-btn 2.8s 1.3s infinite ease-in-out !important; }
+.cascade-2 { animation: cascadeIn 0.7s ease-out 0.25s both; }
+.cascade-3 { animation: cascadeIn 0.6s ease-out 0.4s both; }
+.cascade-4 { animation: cascadeIn 0.6s ease-out 0.55s both, pulse-btn 2.8s 1.15s infinite ease-in-out !important; }
 
 .feedback{white-space:pre-line;min-height:26px;text-align:center;font:14px Arial,sans-serif;color:var(--red);margin-top:13px}
 .feedback.good{color:#2c7052}
@@ -350,18 +303,17 @@ input:disabled {
   
   <!-- 1. ACCUEIL -->
   <section id="welcome">
-    <div class="bday-ribbon cascade-1" aria-hidden="true"><span>✦</span></div>
-    <h1 class="cascade-2">🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
+    <h1 class="cascade-1">🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
     
-    <div class="polaroid-glow-wrapper cascade-3">
+    <div class="polaroid-glow-wrapper cascade-2">
       <div class="polaroid-frame" tabindex="0">
         <img src="photo1.webp" alt="Photo cadeau" loading="lazy">
         <span class="polaroid-caption">En route vers cette nouvelle décennie... ✨</span>
       </div>
     </div>
 
-    <p class="dedication cascade-4">Un cap mémorable mérite un cadeau mémorable. Prête à découvrir ce qui se cache derrière ce bouton&nbsp;?</p>
-    <button id="discover" class="cascade-5">Découvrir mon cadeau 🎁</button>
+    <p class="dedication cascade-3">Un cap mémorable mérite un cadeau mémorable. Prête à découvrir ce qui se cache derrière ce bouton&nbsp;?</p>
+    <button id="discover" class="cascade-4">Découvrir mon cadeau 🎁</button>
   </section>
 
   <!-- 2. PATIENCE (BLOQUÉ) -->
