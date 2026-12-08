@@ -8,7 +8,7 @@
 <style>
 :root{
   --forest:#10392f; --forest2:#174b3d; --gold:#e4c477; --cream:#fffaf0;
-  --ink:#18372e; --muted:#6d7d73; --red:#9d3e3e;
+  --ink:#18372e; --muted:#6d7d73; --red:#9d3e3e; --warm-red:#a84448;
 }
 *{box-sizing:border-box}
 body{
@@ -32,11 +32,26 @@ main{width:min(100%,690px); position:relative; z-index:1}
 .panel:before{content:"";position:absolute;inset:9px;border:1px solid rgba(173,137,62,.25);border-radius:17px;pointer-events:none;z-index:2}
 .content{position:relative;z-index:3}
 
+/* Petit ruban festif en haut de l'accueil */
+.festive-ribbon {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--warm-red), #8a3236);
+  color: #fffaf0;
+  font: 700 11px/1.2 Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(228, 196, 119, 0.6);
+  box-shadow: 0 4px 12px rgba(168, 68, 72, 0.25);
+  margin-bottom: 12px;
+}
+
 #welcome h1 {
   font-size: clamp(20px, 5.2vw, 40px);
   line-height: 1.1;
   text-align: center;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: var(--forest);
   font-weight: 500;
   white-space: nowrap;
@@ -47,14 +62,33 @@ h2{font-size:clamp(23px,5vw,31px);text-align:center;color:var(--forest);font-wei
 p{font-size:clamp(16px,3.8vw,19px);line-height:1.65;text-align:center;margin:12px auto;max-width:530px}
 .goldline{width:74px;height:1px;background:#c6a75d;margin:22px auto}
 
+/* Touche de couleur festive sur le sous-titre */
+.h1-sub{
+  font-size:.52em;
+  color:var(--warm-red);
+  font-weight:600;
+  display:block;
+  margin-top:6px;
+}
+
+/* Petite dédicace chaleureuse */
+.dedication {
+  font-style: italic;
+  font-size: clamp(15px, 3.6vw, 17px);
+  color: #4a6359;
+  margin: 14px auto 4px;
+  max-width: 440px;
+  line-height: 1.5;
+}
+
 @keyframes pulse-btn {
   0% { transform: scale(1); box-shadow: 0 7px 18px rgba(16, 57, 47, 0.18); }
-  50% { transform: scale(1.028); box-shadow: 0 10px 24px rgba(16, 57, 47, 0.28), 0 0 0 5px rgba(228, 196, 119, 0.25); }
+  50% { transform: scale(1.028); box-shadow: 0 10px 24px rgba(16, 57, 47, 0.28), 0 0 0 5px rgba(228, 196, 119, 0.28); }
   100% { transform: scale(1); box-shadow: 0 7px 18px rgba(16, 57, 47, 0.18); }
 }
 
 button:not(.back-btn){
-  display:block;width:100%;max-width:360px;margin:26px auto 0;padding:16px 20px;
+  display:block;width:100%;max-width:360px;margin:22px auto 0;padding:16px 22px;
   border:0;border-radius:999px;background:var(--forest);color:#fffaf0;
   font:700 14px Arial,sans-serif;letter-spacing:.045em;cursor:pointer;
   box-shadow:0 7px 18px rgba(16,57,47,.18);
@@ -94,13 +128,23 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
 .clue-text:before{content:"« ";color:#b18b3f}.clue-text:after{content:" »";color:#b18b3f}
 .clue-item.current{padding:20px 8px;border-top:1px solid #d8c48f;border-bottom:1px solid #d8c48f;background:rgba(228,196,119,.10);border-radius:6px}
 .clue-item.current .clue-text{font-size:clamp(21px,5.2vw,28px);color:var(--forest)}
-.h1-sub{font-size:.52em;color:#94783d;font-weight:400;display:block;margin-top:4px}
+
 .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .sky span{position:absolute;color:var(--gold);animation:tw 3.5s ease-in-out infinite}
 @keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.6;transform:scale(1.1)}}
 
 #welcome{min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
-#welcome button{margin-top:22px}
+
+/* Apparition en cascade sur l'accueil */
+@keyframes cascadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.cascade-1 { animation: cascadeIn 0.6s ease-out 0.1s both; }
+.cascade-2 { animation: cascadeIn 0.6s ease-out 0.25s both; }
+.cascade-3 { animation: cascadeIn 0.7s ease-out 0.4s both; }
+.cascade-4 { animation: cascadeIn 0.6s ease-out 0.55s both; }
+.cascade-5 { animation: cascadeIn 0.6s ease-out 0.7s both, pulse-btn 2.8s 1.3s infinite ease-in-out !important; }
 
 .feedback{white-space:pre-line;min-height:26px;text-align:center;font:14px Arial,sans-serif;color:var(--red);margin-top:13px}
 .feedback.good{color:#2c7052}
@@ -112,26 +156,65 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   width: auto; height: auto; margin: 16px auto; border-radius: 12px; object-fit: contain;
 }
 
-/* Encadrement doré responsive pour photo1 */
-.photo-frame {
-  display: block;
+/* Halo lumineux derrière la photo */
+.polaroid-glow-wrapper {
+  position: relative;
   width: 92%;
-  max-width: 520px;
-  margin: 20px auto 10px;
-  padding: 8px;
-  background: linear-gradient(135deg, #fffdf8, #f3e6c8);
-  border: 2px solid #c6a75d;
-  border-radius: 16px;
-  box-shadow: 0 12px 30px rgba(16, 57, 47, 0.16);
+  max-width: 500px;
+  margin: 16px auto 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
-.photo-frame img {
+.polaroid-glow-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  background: radial-gradient(circle, rgba(228, 196, 119, 0.55) 0%, rgba(228, 196, 119, 0.15) 55%, transparent 75%);
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Effet Polaroid doré incliné + redressage au survol/toucher */
+.polaroid-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 10px 10px 34px 10px;
+  background: linear-gradient(155deg, #fffefb, #f6ebd2);
+  border: 2px solid #c6a75d;
+  border-radius: 14px;
+  box-shadow: 0 14px 32px rgba(16, 57, 47, 0.2);
+  transform: rotate(-2deg);
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.35s ease;
+  cursor: pointer;
+}
+.polaroid-frame:hover,
+.polaroid-frame:active {
+  transform: rotate(0deg) scale(1.015);
+  box-shadow: 0 18px 38px rgba(16, 57, 47, 0.26);
+}
+.polaroid-frame img {
   display: block;
   width: 100%;
-  max-height: 55vh;
+  max-height: 50vh;
   height: auto;
   margin: 0;
-  border-radius: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(198, 167, 93, 0.35);
   object-fit: cover;
+}
+.polaroid-caption {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-style: italic;
+  font-size: 13px;
+  color: #7d6532;
+  letter-spacing: 0.03em;
 }
 
 .photo{display:block;width:100%;max-width:540px;margin:22px auto;border-radius:15px;border:1px solid rgba(155,120,54,.55)}
@@ -147,4 +230,328 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
   animation: star-fall linear infinite;
 }
 .falling-star:nth-child(even) { color: #2a755e; font-size: 10px; }
-.falling-star:nth-child(3n) { color: #d4af37; font-size:
+.falling-star:nth-child(3n) { color: #d4af37; font-size: 15px; }
+
+@keyframes star-fall {
+  0% { transform: translateY(-15px) scale(0.7) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.65; transform: translateY(110px) scale(1.1) rotate(45deg); }
+  50% { opacity: 0.25; transform: translateY(310px) scale(0.85) rotate(90deg); }
+  80% { opacity: 0.6; transform: translateY(500px) scale(1.05) rotate(135deg); }
+  100% { transform: translateY(650px) scale(0.7) rotate(180deg); opacity: 0; }
+}
+
+.falling-star:nth-child(1)  { left: 7%;  animation-duration: 7.5s; animation-delay: 0.2s; }
+.falling-star:nth-child(2)  { left: 16%; animation-duration: 9.0s; animation-delay: 1.8s; }
+.falling-star:nth-child(3)  { left: 26%; animation-duration: 8.2s; animation-delay: 0.9s; }
+.falling-star:nth-child(4)  { left: 37%; animation-duration: 10.0s; animation-delay: 2.5s; }
+.falling-star:nth-child(5)  { left: 48%; animation-duration: 7.8s; animation-delay: 0.5s; }
+.falling-star:nth-child(6)  { left: 59%; animation-duration: 9.5s; animation-delay: 2.1s; }
+.falling-star:nth-child(7)  { left: 69%; animation-duration: 8.4s; animation-delay: 3.3s; }
+.falling-star:nth-child(8)  { left: 79%; animation-duration: 9.8s; animation-delay: 1.2s; }
+.falling-star:nth-child(9)  { left: 88%; animation-duration: 7.9s; animation-delay: 2.9s; }
+.falling-star:nth-child(10) { left: 94%; animation-duration: 8.8s; animation-delay: 0.7s; }
+.falling-star:nth-child(11) { left: 21%; animation-duration: 9.2s; animation-delay: 4.1s; }
+.falling-star:nth-child(12) { left: 64%; animation-duration: 8.1s; animation-delay: 4.6s; }
+
+/* Canvas pour la pluie de confettis au clic */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 99;
+}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="sky" aria-hidden="true">
+  <span style="left:32.8%;top:16.2%;font-size:22px;animation-delay:0.2s">✦</span>
+  <span style="left:10.9%;top:56.8%;font-size:18px;animation-delay:0.8s">✦</span>
+  <span style="left:80.6%;top:13.6%;font-size:10px;animation-delay:2.2s">✦</span>
+  <span style="left:92.0%;top:56.2%;font-size:14px;animation-delay:0.2s">✦</span>
+  <span style="left:6.4%;top:82.7%;font-size:12px;animation-delay:1.5s">✦</span>
+  <span style="left:75.8%;top:45.8%;font-size:14px;animation-delay:1.3s">✦</span>
+  <span style="left:51.9%;top:84.3%;font-size:22px;animation-delay:1.6s">✦</span>
+  <span style="left:95.1%;top:13.1%;font-size:14px;animation-delay:0.6s">✧</span>
+  <span style="left:16.4%;top:48.0%;font-size:8px;animation-delay:3.4s">✦</span>
+  <span style="left:86.3%;top:34.6%;font-size:14px;animation-delay:1.2s">✦</span>
+  <span style="left:13.1%;top:7.5%;font-size:12px;animation-delay:0.5s">✦</span>
+  <span style="left:67.6%;top:50.5%;font-size:18px;animation-delay:2.3s">✦</span>
+  <span style="left:20.1%;top:94.6%;font-size:14px;animation-delay:0.6s">✧</span>
+  <span style="left:95.0%;top:83.2%;font-size:22px;animation-delay:3.0s">✦</span>
+</div>
+
+<main>
+<section class="panel">
+
+<!-- Étoiles scintillantes actives sur l'accueil et la présentation -->
+<div class="stars-container" id="panel-stars" aria-hidden="true">
+  <span class="falling-star">✦</span><span class="falling-star">✧</span>
+  <span class="falling-star">✦</span><span class="falling-star">⋆</span>
+  <span class="falling-star">✦</span><span class="falling-star">✧</span>
+  <span class="falling-star">✦</span><span class="falling-star">⋆</span>
+  <span class="falling-star">✦</span><span class="falling-star">✧</span>
+  <span class="falling-star">✦</span><span class="falling-star">⋆</span>
+</div>
+
+<div class="content">
+  
+  <!-- 1. ACCUEIL -->
+  <section id="welcome">
+    <div class="festive-ribbon cascade-1">Édition Spéciale • 30 ans</div>
+    <h1 class="cascade-2">🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
+    
+    <div class="polaroid-glow-wrapper cascade-3">
+      <div class="polaroid-frame" tabindex="0">
+        <img src="photo1.webp" alt="Photo cadeau" loading="lazy">
+        <span class="polaroid-caption">En route vers cette nouvelle décennie... ✨</span>
+      </div>
+    </div>
+
+    <p class="dedication cascade-4">Un cap mémorable mérite une attention toute particulière. Prête à découvrir ce qui se cache derrière ce bouton&nbsp;?</p>
+    <button id="discover" class="cascade-5">Découvrir mon cadeau 🎁</button>
+  </section>
+
+  <!-- 2. PATIENCE (BLOQUÉ) -->
+  <section id="wait" class="hidden">
+    <button class="back-btn" id="back-to-welcome" aria-label="Retour">←</button>
+    <p>Désolé, tu vas devoir patienter !</p>
+    <p>Tu pourras découvrir ton cadeau le 24 décembre 🎅❄️✨</p>
+    <p id="countdown" style="font-weight: bold; color: var(--forest); margin: 16px 0;"></p>
+    <img src="sticker.webp" alt="Sticker" class="responsive-img" loading="lazy">
+  </section>
+
+  <!-- 3. EXPLICATIONS -->
+  <section id="intro" class="hidden">
+    <button class="back-btn" id="back-to-welcome-2" aria-label="Retour">←</button>
+    <h1>🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
+    <div class="goldline"></div>
+    <p>30 ans c'est spécial&nbsp;!! 🎊</p>
+    <p>Pour cette grande occasion, j'ai réuni ton cadeau en une seule surprise…</p>
+    <p>… mais tu vas d'abord devoir la deviner 😄</p>
+    <p>Tu dois deviner le <b>mot mystère</b> qui représente ton cadeau.</p>
+    <p>Pour cela, 4 indices vont t'aider...</p>
+    <button id="start-game-btn">Devine le mot mystère</button>
+  </section>
+
+  <!-- 4. JEU (INDICES) -->
+  <section id="game" class="hidden">
+    <h2 id="clue-title">Devine le mot mystère</h2>
+    <div class="counter" id="counter">Indice 1 / 4</div>
+    <div class="progress" aria-label="Progression">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <div id="clues" class="clues"></div>
+    <input id="answer" type="text" autocomplete="off" placeholder="Écris ton guess ici">
+    <button id="validate">Valide ta réponse</button>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button id="next" class="secondary hidden">Découvre l'indice suivant</button>
+    <button id="last" class="secondary hidden">Découvrir la surprise</button>
+  </section>
+
+  <!-- 5. RÉVÉLATION -->
+  <section id="reveal" class="hidden">
+    <h1 class="reveal-title">LA MONUMENTAL</h1>
+    <div class="goldline"></div>
+    <h2>Tu as trouvé&nbsp;!</h2>
+    <img class="photo" src="monumental.webp" alt="La Monumental" loading="lazy">
+  </section>
+
+</div>
+</section>
+</main>
+
+<script>
+  const targetDate = new Date('2026-12-24T12:00:00+01:00').getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+    const countdownEl = document.getElementById('countdown');
+    if (!countdownEl) return;
+
+    if (distance <= 0) {
+      countdownEl.innerText = "C'est l'heure ! 🎉";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdownEl.innerText = `${days}j ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // --- PLUIE DE CONFETTIS AU CLIC ---
+  function launchConfettiBurst() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const colors = ['#e4c477', '#a84448', '#174b3d', '#f5dfa3', '#ffffff'];
+    const particles = [];
+
+    for (let i = 0; i < 90; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 150,
+        w: 6 + Math.random() * 6,
+        h: 8 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: 3 + Math.random() * 4.5,
+        vx: (Math.random() - 0.5) * 3,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 8
+      });
+    }
+
+    let frame = 0;
+    function renderConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = false;
+
+      particles.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.rot += p.vRot;
+        if (p.y < canvas.height + 20) active = true;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      frame++;
+      if (active && frame < 180) {
+        requestAnimationFrame(renderConfetti);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    renderConfetti();
+  }
+
+  const welcomeSection = document.getElementById('welcome');
+  const waitSection = document.getElementById('wait');
+  const introSection = document.getElementById('intro');
+  const gameSection = document.getElementById('game');
+  const revealSection = document.getElementById('reveal');
+  const panelStars = document.getElementById('panel-stars');
+
+  const discoverBtn = document.getElementById('discover');
+  const startGameBtn = document.getElementById('start-game-btn');
+  const backBtn1 = document.getElementById('back-to-welcome');
+  const backBtn2 = document.getElementById('back-to-welcome-2');
+
+  function showSection(sectionToShow) {
+    [welcomeSection, waitSection, introSection, gameSection, revealSection].forEach(sec => sec.classList.add('hidden'));
+    sectionToShow.classList.remove('hidden');
+
+    if (sectionToShow === welcomeSection || sectionToShow === introSection) {
+      panelStars.classList.remove('hidden');
+    } else {
+      panelStars.classList.add('hidden');
+    }
+  }
+
+  // Clic sur "Découvrir mon cadeau 🎁" -> pluie de confettis + passage à la présentation
+  discoverBtn.addEventListener('click', () => {
+    launchConfettiBurst();
+    setTimeout(() => {
+      showSection(introSection);
+    }, 350);
+  });
+
+  if(backBtn1) backBtn1.addEventListener('click', () => showSection(welcomeSection));
+  if(backBtn2) backBtn2.addEventListener('click', () => showSection(welcomeSection));
+
+  startGameBtn.addEventListener('click', () => {
+    const now = new Date().getTime();
+    if (targetDate - now > 0) {
+      showSection(waitSection);
+    } else {
+      showSection(gameSection);
+      initGame();
+    }
+  });
+
+  const cluesData = [
+    { label: "Indice 1", text: "Tu y as déjà mis les pieds, mais sous un autre angle" },
+    { label: "Indice 2", text: "C'est grand, rond et ça résonne fort" },
+    { label: "Indice 3", text: "On y va pour vibrer ensemble" },
+    { label: "Indice 4", text: "Le mot commence par un M et finit par un L" }
+  ];
+
+  let currentClueIndex = 0;
+
+  function initGame() {
+    currentClueIndex = 0;
+    renderClues();
+    document.getElementById('answer').value = '';
+    document.getElementById('feedback').innerText = '';
+    document.getElementById('next').classList.add('hidden');
+    document.getElementById('last').classList.add('hidden');
+    document.getElementById('validate').classList.remove('hidden');
+  }
+
+  function renderClues() {
+    const container = document.getElementById('clues');
+    document.getElementById('counter').innerText = `Indice ${currentClueIndex + 1} / 4`;
+    
+    const dots = document.querySelectorAll('.progress .dot');
+    dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentClueIndex));
+    
+    let htmlContent = '';
+    for (let i = 0; i <= currentClueIndex; i++) {
+      const isCurrent = (i === currentClueIndex);
+      htmlContent += `
+        <div class="clue-item ${isCurrent ? 'current' : ''}">
+          <span class="clue-label">${cluesData[i].label}</span>
+          <span class="clue-text">${cluesData[i].text}</span>
+        </div>
+      `;
+    }
+    container.innerHTML = htmlContent;
+  }
+
+  document.getElementById('validate').addEventListener('click', () => {
+    const val = document.getElementById('answer').value.trim().toLowerCase();
+    const feedback = document.getElementById('feedback');
+    const cleanVal = val.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+
+    if (cleanVal.includes("monumental")) {
+      feedback.className = "feedback good";
+      feedback.innerText = "Bravo, c'est gagné ! 🎉";
+      launchConfettiBurst();
+      setTimeout(() => showSection(revealSection), 1000);
+    } else {
+      feedback.className = "feedback";
+      feedback.innerText = "Ce n'est pas tout à fait ça... Essaie encore !";
+      if (currentClueIndex < cluesData.length - 1) {
+        document.getElementById('next').classList.remove('hidden');
+      }
+    }
+  });
+
+  document.getElementById('next').addEventListener('click', () => {
+    if (currentClueIndex < cluesData.length - 1) {
+      currentClueIndex++;
+      renderClues();
+      document.getElementById('next').classList.add('hidden');
+      document.getElementById('feedback').innerText = '';
+    }
+  });
+</script>
+</body>
+</html>
