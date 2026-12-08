@@ -277,4 +277,232 @@ input:focus{border-color:#9c8042;box-shadow:0 0 0 3px rgba(196,164,92,.18)}
 .confetti-piece:nth-child(9)  { left: 85%; animation-duration: 6.9s; animation-delay: 2.7s; }
 .confetti-piece:nth-child(10) { left: 93%; animation-duration: 7.8s; animation-delay: 0.6s; }
 .confetti-piece:nth-child(11) { left: 19%; animation-duration: 8.2s; animation-delay: 3.8s; }
-.confetti-piece:nth-child(12) { left: 62%; animation-duration: 7.1s; animation-delay:
+.confetti-piece:nth-child(12) { left: 62%; animation-duration: 7.1s; animation-delay: 4.2s; }
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><span style="left:32.8%;top:16.2%;font-size:22px;animation-delay:0.2s">✦</span><span style="left:10.9%;top:56.8%;font-size:18px;animation-delay:0.8s">✦</span><span style="left:43.2%;top:8.6%;font-size:8px;animation-delay:1.9s">✦</span><span style="left:80.6%;top:13.6%;font-size:10px;animation-delay:2.2s">✦</span><span style="left:92.0%;top:56.2%;font-size:14px;animation-delay:0.2s">✦</span><span style="left:6.4%;top:82.7%;font-size:12px;animation-delay:1.5s">✦</span><span style="left:13.2%;top:31.0%;font-size:22px;animation-delay:0.6s">✦</span><span style="left:56.3%;top:19.7%;font-size:8px;animation-delay:1.9s">✦</span><span style="left:55.6%;top:60.2%;font-size:14px;animation-delay:2.4s">·</span><span style="left:75.8%;top:45.8%;font-size:14px;animation-delay:1.3s">✦</span><span style="left:77.5%;top:67.7%;font-size:10px;animation-delay:0.3s">✧</span><span style="left:51.9%;top:84.3%;font-size:22px;animation-delay:1.6s">✦</span><span style="left:95.1%;top:13.1%;font-size:14px;animation-delay:0.6s">✧</span><span style="left:16.4%;top:48.0%;font-size:8px;animation-delay:3.4s">✦</span><span style="left:74.6%;top:55.9%;font-size:12px;animation-delay:1.2s">✧</span><span style="left:58.5%;top:56.5%;font-size:14px;animation-delay:0.2s">✦</span><span style="left:91.7%;top:46.6%;font-size:22px;animation-delay:0.2s">✧</span><span style="left:63.5%;top:95.4%;font-size:14px;animation-delay:1.0s">·</span><span style="left:86.3%;top:34.6%;font-size:14px;animation-delay:1.2s">✦</span><span style="left:13.1%;top:7.5%;font-size:12px;animation-delay:0.5s">✦</span><span style="left:39.8%;top:88.2%;font-size:14px;animation-delay:0.3s">·</span><span style="left:40.2%;top:28.1%;font-size:10px;animation-delay:2.9s">✦</span><span style="left:28.5%;top:41.0%;font-size:12px;animation-delay:2.4s">·</span><span style="left:93.0%;top:16.2%;font-size:10px;animation-delay:0.5s">✦</span><span style="left:3.1%;top:80.1%;font-size:10px;animation-delay:0.9s">✦</span><span style="left:15.8%;top:52.3%;font-size:18px;animation-delay:2.0s">✦</span><span style="left:67.6%;top:50.5%;font-size:18px;animation-delay:2.3s">✦</span><span style="left:45.4%;top:83.9%;font-size:22px;animation-delay:2.8s">·</span><span style="left:39.8%;top:39.0%;font-size:14px;animation-delay:2.2s">✦</span><span style="left:20.1%;top:94.6%;font-size:14px;animation-delay:0.6s">✧</span><span style="left:59.1%;top:11.6%;font-size:18px;animation-delay:0.5s">✦</span><span style="left:92.2%;top:59.7%;font-size:8px;animation-delay:3.1s">✦</span><span style="left:37.7%;top:61.6%;font-size:12px;animation-delay:2.1s">·</span><span style="left:13.7%;top:81.8%;font-size:14px;animation-delay:1.7s">✧</span><span style="left:10.2%;top:11.6%;font-size:12px;animation-delay:2.6s">·</span><span style="left:80.7%;top:17.2%;font-size:8px;animation-delay:0.7s">✦</span><span style="left:36.4%;top:66.9%;font-size:8px;animation-delay:2.7s">✧</span><span style="left:95.0%;top:83.2%;font-size:22px;animation-delay:3.0s">✦</span><span style="left:36.8%;top:17.7%;font-size:10px;animation-delay:1.9s">✦</span><span style="left:33.3%;top:23.0%;font-size:10px;animation-delay:2.8s">·</span><span style="left:72.3%;top:23.3%;font-size:18px;animation-delay:1.7s">✦</span><span style="left:96.0%;top:76.3%;font-size:14px;animation-delay:0.9s">✦</span><span style="left:92.9%;top:44.0%;font-size:22px;animation-delay:3.5s">✧</span><span style="left:9.7%;top:11.6%;font-size:14px;animation-delay:0.7s">✦</span><span style="left:47.9%;top:94.6%;font-size:18px;animation-delay:2.9s">·</span><span style="left:88.4%;top:34.3%;font-size:22px;animation-delay:0.3s">✦</span></div>
+<main>
+<section class="panel">
+
+<!-- Confettis discrets actifs sur l'accueil et la présentation -->
+<div class="confetti-container" id="panel-confetti" aria-hidden="true">
+  <span class="confetti-piece"></span><span class="confetti-piece"></span>
+  <span class="confetti-piece"></span><span class="confetti-piece"></span>
+  <span class="confetti-piece"></span><span class="confetti-piece"></span>
+  <span class="confetti-piece"></span><span class="confetti-piece"></span>
+  <span class="confetti-piece"></span><span class="confetti-piece"></span>
+  <span class="confetti-piece"></span><span class="confetti-piece"></span>
+</div>
+
+<div class="content">
+  
+  <!-- 1. ACCUEIL -->
+  <section id="welcome">
+    <h1>🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
+    <div class="gift-wrap">
+      <span class="gift-bow" aria-hidden="true">🎀</span>
+      <img src="photo1.webp" alt="Photo cadeau" loading="lazy">
+    </div>
+    <button id="discover">Découvrir</button>
+  </section>
+
+  <!-- 2. PATIENCE (BLOQUÉ) -->
+  <section id="wait" class="hidden">
+    <button class="back-btn" id="back-to-welcome" aria-label="Retour">←</button>
+    <p>Désolé, tu vas devoir patienter !</p>
+    <p>Tu pourras découvrir ton cadeau le 24 décembre 🎅❄️✨</p>
+    <p id="countdown" style="font-weight: bold; color: var(--forest); margin: 16px 0;"></p>
+    <img src="sticker.webp" alt="Sticker" class="responsive-img" loading="lazy">
+  </section>
+
+  <!-- 3. EXPLICATIONS -->
+  <section id="intro" class="hidden">
+    <button class="back-btn" id="back-to-welcome-2" aria-label="Retour">←</button>
+    <h1>🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
+    <div class="goldline"></div>
+    <p>30 ans c'est spécial&nbsp;!! 🎊</p>
+    <p>Pour cette grande occasion, j'ai réuni ton cadeau en une seule surprise…</p>
+    <p>… mais tu vas d'abord devoir la deviner 😄</p>
+    <p>Tu dois deviner le <b>mot mystère</b> qui représente ton cadeau.</p>
+    <p>Pour cela, 4 indices vont t'aider...</p>
+    <button id="start-game-btn">Devine le mot mystère</button>
+  </section>
+
+  <!-- 4. JEU (INDICES) -->
+  <section id="game" class="hidden">
+    <h2 id="clue-title">Devine le mot mystère</h2>
+    <div class="counter" id="counter">Indice 1 / 4</div>
+    <div class="progress" aria-label="Progression">
+      <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <div id="clues" class="clues"></div>
+    <input id="answer" type="text" autocomplete="off" placeholder="Écris ton guess ici">
+    <button id="validate">Valide ta réponse</button>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <button id="next" class="secondary hidden">Découvre l'indice suivant</button>
+    <button id="last" class="secondary hidden">Découvrir la surprise</button>
+  </section>
+
+  <!-- 5. RÉVÉLATION -->
+  <section id="reveal" class="hidden">
+    <h1 class="reveal-title">LA MONUMENTAL</h1>
+    <div class="goldline"></div>
+    <h2>Tu as trouvé&nbsp;!</h2>
+    <img class="photo" src="monumental.webp" alt="La Monumental" loading="lazy">
+  </section>
+
+</div>
+</section>
+</main>
+
+<script>
+  // 1. Date cible configurée au 24 décembre 2026 à 12h00 heure française
+  const targetDate = new Date('2026-12-24T12:00:00+01:00').getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const countdownEl = document.getElementById('countdown');
+    if (!countdownEl) return;
+
+    if (distance <= 0) {
+      countdownEl.innerText = "C'est l'heure ! 🎉";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    countdownEl.innerText = `${days}j ${hours}h ${minutes}m ${seconds}s`;
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+
+  // Éléments DOM
+  const welcomeSection = document.getElementById('welcome');
+  const waitSection = document.getElementById('wait');
+  const introSection = document.getElementById('intro');
+  const gameSection = document.getElementById('game');
+  const revealSection = document.getElementById('reveal');
+  const panelConfetti = document.getElementById('panel-confetti');
+
+  const discoverBtn = document.getElementById('discover');
+  const startGameBtn = document.getElementById('start-game-btn');
+  const backBtn1 = document.getElementById('back-to-welcome');
+  const backBtn2 = document.getElementById('back-to-welcome-2');
+
+  function showSection(sectionToShow) {
+    [welcomeSection, waitSection, introSection, gameSection, revealSection].forEach(sec => sec.classList.add('hidden'));
+    sectionToShow.classList.remove('hidden');
+
+    // Affiche les confettis uniquement sur la page d'accueil et la page de présentation
+    if (sectionToShow === welcomeSection || sectionToShow === introSection) {
+      panelConfetti.classList.remove('hidden');
+    } else {
+      panelConfetti.classList.add('hidden');
+    }
+  }
+
+  // Clic sur "Découvrir" depuis l'accueil -> amène TOUJOURS sur la page d'explications
+  discoverBtn.addEventListener('click', () => {
+    showSection(introSection);
+  });
+
+  if(backBtn1) backBtn1.addEventListener('click', () => showSection(welcomeSection));
+  if(backBtn2) backBtn2.addEventListener('click', () => showSection(welcomeSection));
+
+  // Clic sur "Devine le mot mystère" -> vérifie si le compteur est expiré ou non
+  startGameBtn.addEventListener('click', () => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance > 0) {
+      showSection(waitSection);
+    } else {
+      showSection(gameSection);
+      initGame();
+    }
+  });
+
+  // --- LOGIQUE DU JEU DES INDICES ---
+  const cluesData = [
+    { label: "Indice 1", text: "Tu y as déjà mis les pieds, mais sous un autre angle" },
+    { label: "Indice 2", text: "C'est grand, rond et ça résonne fort" },
+    { label: "Indice 3", text: "On y va pour vibrer ensemble" },
+    { label: "Indice 4", text: "Le mot commence par un M et finit par un L" }
+  ];
+
+  let currentClueIndex = 0;
+
+  function initGame() {
+    currentClueIndex = 0;
+    renderClues();
+    document.getElementById('answer').value = '';
+    document.getElementById('feedback').innerText = '';
+    document.getElementById('next').classList.add('hidden');
+    document.getElementById('last').classList.add('hidden');
+    document.getElementById('validate').classList.remove('hidden');
+  }
+
+  function renderClues() {
+    const container = document.getElementById('clues');
+    container.innerHTML = '';
+    
+    document.getElementById('counter').innerText = `Indice ${currentClueIndex + 1} / 4`;
+    
+    const dots = document.querySelectorAll('.progress .dot');
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === currentClueIndex);
+    });
+    
+    let htmlContent = '';
+    for (let i = 0; i <= currentClueIndex; i++) {
+      const isCurrent = (i === currentClueIndex);
+      htmlContent += `
+        <div class="clue-item ${isCurrent ? 'current' : ''}">
+          <span class="clue-label">${cluesData[i].label}</span>
+          <span class="clue-text">${cluesData[i].text}</span>
+        </div>
+      `;
+    }
+    container.innerHTML = htmlContent;
+  }
+
+  // Vérification de la réponse
+  document.getElementById('validate').addEventListener('click', () => {
+    const val = document.getElementById('answer').value.trim().toLowerCase();
+    const feedback = document.getElementById('feedback');
+    
+    const cleanVal = val.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z]/g, "");
+
+    if (cleanVal.includes("monumental")) {
+      feedback.className = "feedback good";
+      feedback.innerText = "Bravo, c'est gagné ! 🎉";
+      setTimeout(() => {
+        showSection(revealSection);
+      }, 1000);
+    } else {
+      feedback.className = "feedback";
+      feedback.innerText = "Ce n'est pas tout à fait ça... Essaie encore !";
+      if (currentClueIndex < cluesData.length - 1) {
+        document.getElementById('next').classList.remove('hidden');
+      }
+    }
+  });
+
+  document.getElementById('next').addEventListener('click', () => {
+    if (currentClueIndex < cluesData.length - 1) {
+      currentClueIndex++;
+      renderClues();
+      document.getElementById('next').classList.add('hidden');
+      document.getElementById('feedback').innerText = '';
+    }
+  });
+</script>
+</body>
+</html>
