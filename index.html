@@ -152,11 +152,6 @@ input:disabled {
 .reveal-title{font-size:clamp(35px,8vw,54px);letter-spacing:.07em;margin-bottom:8px}
 .tag{font:700 12px Arial,sans-serif;letter-spacing:.2em;color:#9b7836;text-align:center;margin:14px 0 18px}
 
-.responsive-img {
-  display: block; max-width: 100%; max-height: 45vh;
-  width: auto; height: auto; margin: 16px auto; border-radius: 12px; object-fit: contain;
-}
-
 /* Halo lumineux derrière la photo */
 .polaroid-glow-wrapper {
   position: relative;
@@ -316,18 +311,9 @@ input:disabled {
     <button id="discover" class="cascade-4">Découvrir mon cadeau 🎁</button>
   </section>
 
-  <!-- 2. PATIENCE (BLOQUÉ) -->
-  <section id="wait" class="hidden">
-    <button class="back-btn" id="back-to-welcome" aria-label="Retour">←</button>
-    <p>Désolé, tu vas devoir patienter !</p>
-    <p>Tu pourras découvrir ton cadeau le 24 décembre 🎅❄️✨</p>
-    <p id="countdown" style="font-weight: bold; color: var(--forest); margin: 16px 0;"></p>
-    <img src="sticker.webp" alt="Sticker" class="responsive-img" loading="lazy">
-  </section>
-
-  <!-- 3. EXPLICATIONS -->
+  <!-- 2. EXPLICATIONS -->
   <section id="intro" class="hidden">
-    <button class="back-btn" id="back-to-welcome-2" aria-label="Retour">←</button>
+    <button class="back-btn" id="back-to-welcome" aria-label="Retour">←</button>
     <h1>🎁 Ton cadeau de 30 ans ! <span class="h1-sub">(et Noël 🎄)</span></h1>
     <div class="goldline"></div>
     <p>30 ans c'est spécial&nbsp;!! 🎊</p>
@@ -336,6 +322,17 @@ input:disabled {
     <p>Tu dois deviner le <b>mot mystère</b> qui représente ton cadeau.</p>
     <p>Pour cela, 4 indices vont t'aider...</p>
     <button id="start-game-btn">Devine le mot mystère</button>
+  </section>
+
+  <!-- 3. MOT DE PASSE -->
+  <section id="password-gate" class="hidden">
+    <button class="back-btn" id="back-to-intro" aria-label="Retour">←</button>
+    <h2>Rentre le mot de passe</h2>
+    <div class="goldline"></div>
+    <p>Saisis le mot de passe pour débloquer les indices.</p>
+    <input id="password-input" type="password" autocomplete="off" placeholder="Mot de passe">
+    <button id="password-submit">Valider le mot de passe</button>
+    <div class="feedback" id="password-feedback" aria-live="polite"></div>
   </section>
 
   <!-- 4. JEU (INDICES) -->
@@ -374,30 +371,6 @@ input:disabled {
 </main>
 
 <script>
-  const targetDate = new Date('2026-12-24T12:00:00+01:00').getTime();
-
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = targetDate - now;
-    const countdownEl = document.getElementById('countdown');
-    if (!countdownEl) return;
-
-    if (distance <= 0) {
-      countdownEl.innerText = "C'est l'heure ! 🎉";
-      return;
-    }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    countdownEl.innerText = `${days}j ${hours}h ${minutes}m ${seconds}s`;
-  }
-
-  setInterval(updateCountdown, 1000);
-  updateCountdown();
-
   // --- PLUIE DE CONFETTIS AU CLIC ET À LA RÉVÉLATION ---
   function launchConfettiBurst() {
     const canvas = document.getElementById('confetti-canvas');
@@ -452,19 +425,24 @@ input:disabled {
   }
 
   const welcomeSection = document.getElementById('welcome');
-  const waitSection = document.getElementById('wait');
   const introSection = document.getElementById('intro');
+  const passwordSection = document.getElementById('password-gate');
   const gameSection = document.getElementById('game');
   const revealSection = document.getElementById('reveal');
   const panelStars = document.getElementById('panel-stars');
 
   const discoverBtn = document.getElementById('discover');
   const startGameBtn = document.getElementById('start-game-btn');
-  const backBtn1 = document.getElementById('back-to-welcome');
-  const backBtn2 = document.getElementById('back-to-welcome-2');
+  const backToWelcomeBtn = document.getElementById('back-to-welcome');
+  const backToIntroBtn = document.getElementById('back-to-intro');
+
+  const passwordInput = document.getElementById('password-input');
+  const passwordSubmitBtn = document.getElementById('password-submit');
+  const passwordFeedbackEl = document.getElementById('password-feedback');
+  const REQUIRED_PASSWORD = 'kdomarie';
 
   function showSection(sectionToShow) {
-    [welcomeSection, waitSection, introSection, gameSection, revealSection].forEach(sec => sec.classList.add('hidden'));
+    [welcomeSection, introSection, passwordSection, gameSection, revealSection].forEach(sec => sec.classList.add('hidden'));
     sectionToShow.classList.remove('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -482,16 +460,55 @@ input:disabled {
     }, 350);
   });
 
-  if(backBtn1) backBtn1.addEventListener('click', () => showSection(welcomeSection));
-  if(backBtn2) backBtn2.addEventListener('click', () => showSection(welcomeSection));
+  if (backToWelcomeBtn) {
+    backToWelcomeBtn.addEventListener('click', () => showSection(welcomeSection));
+  }
+
+  if (backToIntroBtn) {
+    backToIntroBtn.addEventListener('click', () => {
+      passwordFeedbackEl.textContent = '';
+      passwordFeedbackEl.className = 'feedback';
+      showSection(introSection);
+    });
+  }
 
   startGameBtn.addEventListener('click', () => {
-    const now = new Date().getTime();
-    if (targetDate - now > 0) {
-      showSection(waitSection);
+    passwordInput.value = '';
+    passwordFeedbackEl.textContent = '';
+    passwordFeedbackEl.className = 'feedback';
+    showSection(passwordSection);
+    setTimeout(() => passwordInput.focus(), 50);
+  });
+
+  function checkPassword() {
+    const entered = passwordInput.value.trim().toLocaleLowerCase('fr');
+
+    if (!entered) {
+      passwordFeedbackEl.className = 'feedback';
+      passwordFeedbackEl.textContent = 'Merci de renseigner le mot de passe.';
+      passwordInput.focus();
+      return;
+    }
+
+    if (entered === REQUIRED_PASSWORD) {
+      passwordFeedbackEl.className = 'feedback good';
+      passwordFeedbackEl.textContent = 'Mot de passe validé ! ✨';
+      setTimeout(() => {
+        showSection(gameSection);
+        initGame();
+      }, 300);
     } else {
-      showSection(gameSection);
-      initGame();
+      passwordFeedbackEl.className = 'feedback';
+      passwordFeedbackEl.textContent = 'Mot de passe incorrect, réessaye !';
+      passwordInput.select();
+      passwordInput.focus();
+    }
+  }
+
+  passwordSubmitBtn.addEventListener('click', checkPassword);
+  passwordInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      checkPassword();
     }
   });
 
